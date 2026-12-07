@@ -137,10 +137,16 @@ Tắt app bằng cách đóng cửa sổ terminal (hoặc Ctrl+C).
 
 Yêu cầu: Python ≥ 3.10, Node ≥ 20 và Chrome, Edge hoặc bản Chromium đầy đủ của Playwright (có giới hạn đăng nhập nêu trên).
 
-```bash
-cd backend && uv venv && uv pip install -e ".[dev]"
-copy backend\.env.example backend\.env
-cd frontend && npm install && npm run build
+Các lệnh dưới dùng PowerShell từ thư mục gốc repo. Xem [cài đặt phát triển](CONTRIBUTING.md#development-setup) để đổi đường dẫn cho macOS/Linux.
+
+```powershell
+uv venv backend/.venv
+uv pip install --python backend/.venv/Scripts/python -e "./backend[dev]"
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+cd frontend
+npm ci
+npm run build
+cd ..
 ```
 
 Có thể điền key AI vào `backend/.env` hoặc nhập trên web. Chạy backend (phục vụ luôn giao diện đã build tại http://127.0.0.1:8765):
@@ -163,9 +169,10 @@ cd backend && .venv\Scripts\feedlens run facebook --type group --source https://
 
 Test:
 
-```bash
-cd backend && .venv\Scripts\python -m pytest -q
-cd frontend && node --test tests/logic.test.cjs
+```powershell
+backend/.venv/Scripts/python -m pytest -q backend/tests
+cd frontend
+node --test tests/*.test.cjs
 ```
 
 </details>

@@ -160,10 +160,16 @@ PDF 不会。只保存你确认过、已去除联系方式的 Markdown 档案，
 
 要求：Python ≥ 3.10、Node ≥ 20，以及 Chrome、Edge 或完整的 Playwright Chromium（存在上述登录限制）。
 
-```bash
-cd backend && uv venv && uv pip install -e ".[dev]"
-copy backend\.env.example backend\.env
-cd frontend && npm install && npm run build
+以下命令在仓库根目录的 PowerShell 中运行。macOS/Linux 的路径调整见[开发环境安装](CONTRIBUTING.md#development-setup)。
+
+```powershell
+uv venv backend/.venv
+uv pip install --python backend/.venv/Scripts/python -e "./backend[dev]"
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+cd frontend
+npm ci
+npm run build
+cd ..
 ```
 
 AI key 可写入 `backend/.env`，也可在网页中填写。启动后端（同时在 http://127.0.0.1:8765 提供已构建的界面）：
@@ -186,9 +192,10 @@ cd backend && .venv\Scripts\feedlens run facebook --type group --source https://
 
 测试：
 
-```bash
-cd backend && .venv\Scripts\python -m pytest -q
-cd frontend && node --test tests/logic.test.cjs
+```powershell
+backend/.venv/Scripts/python -m pytest -q backend/tests
+cd frontend
+node --test tests/*.test.cjs
 ```
 
 </details>

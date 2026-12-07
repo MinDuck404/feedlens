@@ -160,10 +160,16 @@ No. It sends your question and short excerpts of up to 40 locally matched posts.
 
 Requirements: Python ≥ 3.10, Node ≥ 20, and Chrome, Edge, or a full Playwright Chromium installation (with the sign-in limitation above).
 
-```bash
-cd backend && uv venv && uv pip install -e ".[dev]"
-copy backend\.env.example backend\.env
-cd frontend && npm install && npm run build
+Commands below use PowerShell from the repository root. See [development setup](CONTRIBUTING.md#development-setup) for macOS/Linux path changes.
+
+```powershell
+uv venv backend/.venv
+uv pip install --python backend/.venv/Scripts/python -e "./backend[dev]"
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+cd frontend
+npm ci
+npm run build
+cd ..
 ```
 
 Put AI keys in `backend/.env` or enter them in the web UI. Run the backend (it also serves the built UI at http://127.0.0.1:8765):
@@ -186,9 +192,10 @@ cd backend && .venv\Scripts\feedlens run facebook --type group --source https://
 
 Tests:
 
-```bash
-cd backend && .venv\Scripts\python -m pytest -q
-cd frontend && node --test tests/logic.test.cjs
+```powershell
+backend/.venv/Scripts/python -m pytest -q backend/tests
+cd frontend
+node --test tests/*.test.cjs
 ```
 
 </details>

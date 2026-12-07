@@ -4,6 +4,7 @@
 **/.impeccable/
 .omc/
 **/.omc/
+.qa/
 
 # backend
 backend/.env

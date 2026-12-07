@@ -1,7 +1,7 @@
 """Capture localized README screenshots from an isolated, offline demo database.
 
-Run after `npm run build` in frontend/:
-    python .omc/scripts/capture_readme_assets.py
+Build with `npm run build` in frontend/, then run from the repository root:
+    backend/.venv/Scripts/python scripts/capture_readme_assets.py
 All names, posts, scores and profiles are fictional fixtures. No AI calls are made.
 """
 import io
@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DOCS_SHOTS = ROOT / "docs" / "screenshots"
 PORT = 8985
 ORIGIN = f"http://127.0.0.1:{PORT}"
@@ -118,8 +118,11 @@ COPY = {
 
 
 def seed_demo(api, folder):
-    from feedlens.job_profile import JobProfile, store_profile
-    from feedlens.models import AnalyzedPost, CategoryDigest, Digest, JobInfo, RunRequest
+    from feedlens.jobs.profile import JobProfile, store_profile
+    from feedlens.core.models import AnalyzedPost, CategoryDigest, Digest, JobInfo, RunRequest
+    from feedlens.browser import profiles as browser_profiles
+    from feedlens.routes import platforms as platform_routes
+    from feedlens.runs import pipeline as run_pipeline
 
     c = COPY[folder]
     db = api.app.state.db
@@ -164,8 +167,8 @@ def seed_demo(api, folder):
     db.save_raw_posts(rid, posts)
     db.save_posts(rid, posts)
     db.update_run(rid, ai_label="Gemini", digest=digest, created_at=datetime(2026, 11, 20, 8, tzinfo=timezone.utc))
-    api.PROGRESS.clear()
-    api.PROGRESS[rid] = {"phase": "done", "message": c["progress"], "done": 5, "target": 5}
+    run_pipeline.PROGRESS.clear()
+    run_pipeline.PROGRESS[rid] = {"phase": "done", "message": c["progress"], "done": 5, "target": 5}
     store_profile(db, uid, JobProfile(
         markdown=c["profile"], primary_roles=[c["primary"]],
         adjacent_roles=[{"role": c["adjacent"], "reason": c["adjacent_reason"]}],
@@ -181,9 +184,9 @@ def seed_demo(api, folder):
     })
     # Platform profiles for sidebar (all 4 platforms connected cleanly).
     for platform in ["facebook", "linkedin", "x", "reddit"]:
-        api.browser.profile_dir(platform).mkdir(parents=True, exist_ok=True)
-        api._session_cache[platform] = True
-    api._login_state.clear()
+        browser_profiles.profile_dir(platform).mkdir(parents=True, exist_ok=True)
+        platform_routes._session_cache[platform] = True
+    platform_routes._login_state.clear()
     assert db.analysis_counts(rid) == {"ai": 5, "offline": 0, "pending": 0, "total": 5}
     return rid
 

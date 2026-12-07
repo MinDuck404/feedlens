@@ -13,7 +13,7 @@ git clone https://github.com/MinDuck404/feedlens.git
 cd feedlens
 python -m venv backend/.venv
 backend/.venv/Scripts/python -m pip install -e "./backend[dev]"
-Copy-Item backend/.env.example backend/.env
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 cd frontend
 npm ci
 npm run build
@@ -35,7 +35,9 @@ cd frontend
 npm run dev
 ```
 
-Vite proxies `/api` to the backend. On macOS/Linux create the venv with `python3`; replace `backend/.venv/Scripts/python` with `backend/.venv/bin/python` and `Scripts/feedlens` with `bin/feedlens`. User-facing bootstrap: `start.bat` / `./start.sh`.
+Vite proxies `/api` to the backend. On macOS/Linux create the venv with `python3`; replace `backend/.venv/Scripts/python` with `backend/.venv/bin/python` and `Scripts/feedlens` with `bin/feedlens`. User-facing bootstrap: root `start.bat` delegates to `scripts/start.ps1` on Windows; root `./start.sh` handles macOS/Linux.
+
+README screenshot tooling lives in `scripts/capture_readme_assets.py`. Build the frontend first, install Pillow in the backend venv (`backend/.venv/Scripts/python -m pip install Pillow`), then run `backend/.venv/Scripts/python scripts/capture_readme_assets.py` from the root. It needs Playwright Chromium installed in that environment (`backend/.venv/Scripts/python -m playwright install chromium`). The script uses temporary data and fictional fixtures, blocks external browser requests, and replaces the 15 localized screenshots under `docs/screenshots/`.
 
 ## Checks before a pull request
 
