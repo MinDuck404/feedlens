@@ -141,7 +141,5 @@ export const run = {
   "run.continueAnalysis": "继续分析",
   "run.analysisFailed": "分析未完成，帖子已保存",
   "run.savedPosts": "已浏览的帖子",
-  "run.rawPost": "尚未分析",
-  "run.retryAnalysis": "重新分析",
   "run.retryAnalysisHint": "使用已保存的帖子，无需重新浏览。保留已完成批次，仅分析剩余帖子；可更换 AI 或模型。",
 };

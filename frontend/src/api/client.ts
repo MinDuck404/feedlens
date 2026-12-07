@@ -19,7 +19,7 @@ export class ApiError extends Error {
     super(message);
   }
 }
-export class UnauthorizedError extends ApiError {}
+class UnauthorizedError extends ApiError {}
 
 async function raw(path: string, init: RequestInit = {}): Promise<Response> {
   const token = auth.get();

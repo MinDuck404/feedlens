@@ -1,7 +1,7 @@
 export type Platform = "facebook" | "linkedin" | "x" | "reddit";
 export type SourceType = "feed" | "group" | "search";
 export type Mode = "feed" | "group" | "search" | "page" | "jobs" | "recruiting_posts" | "legacy_group" | "subreddit" | "home" | "account" | "list";
-export interface LinkedInJobsOptions {
+interface LinkedInJobsOptions {
   keywords: string;
   location?: string;
   work_modes?: ("remote" | "hybrid" | "onsite")[];
@@ -10,7 +10,7 @@ export interface LinkedInJobsOptions {
 export type ModeOptions = Record<string, never> | { latest?: boolean; old_streak?: number } | LinkedInJobsOptions
   | { posted_within?: "day" | "week" | null; hiring?: boolean }
   | { sort?: "new" | "top_day" | "top_week" | "top" };
-export interface JobSeed {
+interface JobSeed {
   title: string;
   company: string;
   location: string;
@@ -20,7 +20,7 @@ export interface JobSeed {
   work_mode: "" | "remote" | "hybrid" | "onsite";
   salary_text: string;
 }
-export type RunStatus = "pending" | "queued" | "scraping" | "analyzing" | "done" | "error" | "analysis_failed";
+type RunStatus = "pending" | "queued" | "scraping" | "analyzing" | "done" | "error" | "analysis_failed";
 
 export interface AIProviderInfo {
   is_default?: boolean;
@@ -185,14 +185,14 @@ export interface Post {
   job: Job | null;
 }
 
-export interface Digest {
+interface Digest {
   topics?: TopicDigest[];
   overall: string;
   categories: { category: string; count: number; summary: string; highlights: string[] }[];
   action_items: string[];
 }
 
-export interface Progress {
+interface Progress {
   ai?: {
     state: "preparing" | "sending" | "received" | "output_retry" | "quota_wait" | "service_wait" | "service_paused" | "switching" | "exhausted" | "error" | "stopped";
     status?: number;
@@ -268,7 +268,7 @@ export interface PlatformSession {
 }
 
 
-export type MatchType = "primary" | "adjacent" | "stretch" | "none";
+type MatchType = "primary" | "adjacent" | "stretch" | "none";
 export interface JobProfile {
   markdown: string;
   criteria: { work_modes: ("remote" | "hybrid" | "onsite")[]; locations: string[]; min_salary: number | null; currency: "VND" | "USD"; level: string };
@@ -298,10 +298,10 @@ export interface Topic {
   enabled: boolean;
   color: TopicColor;
 }
-export interface TopicDigest { topic_id: number; name: string; count: number; summary: string; post_ids: number[] }
+interface TopicDigest { topic_id: number; name: string; count: number; summary: string; post_ids: number[] }
 export interface TopicApplyStatus { state: "idle" | "running" | "done" | "error"; done: number; total: number; error: string }
 
-export interface TrendSeries {
+interface TrendSeries {
   id: string;
   name: string;
   color: string;

@@ -1,9 +1,7 @@
 // Màn hình Xu hướng: TrendsPage, TrendsChart và bộ lọc ngày/chủ đề.
 export const trends = {
-  "trends.stableHint": "Di chuột trên biểu đồ để xem ngày gần nhất. Bấm một dòng trong bảng để xem bài của mục đó trong ngày. Bàn phím: ← →, Home/End.",
   "trends.latestDate": "Ngày mới nhất",
   "trends.periodTotals": "Tổng kỳ",
-  "trends.explore": "Tìm bài trong mục này",
   "trends.exploreDate": "Tìm bài trong ngày/tuần này",
   "trends.eyebrow": "FeedLens · Dữ liệu đọc",
   "trends.noGainer": "Chưa có mức tăng",
@@ -31,13 +29,10 @@ export const trends = {
   "trends.totalVolume": "Tổng số bài",
   "trends.topGainer": "Tăng mạnh nhất",
   "trends.newEmerging": "Mới xuất hiện",
-  "trends.focalSeries": "Tiêu điểm",
   "trends.noData": "Chưa có dữ liệu bài viết",
   "trends.noDataHint": "Hãy thực hiện một lượt lướt mới để bắt đầu theo dõi xu hướng.",
   "trends.noTopics": "Bạn chưa định nghĩa chủ đề nào",
   "trends.noTopicsHint": "Vào Cài đặt → Chủ đề để tạo chủ đề theo dõi riêng.",
   "trends.footnote": "Thời gian tính theo ngày đăng thực tế (các bài không có ngày đăng sẽ dùng ngày lướt).",
-  "trends.filterApplied": "Đang lọc: {name}",
-  "trends.clearFilter": "Xem tất cả",
   "trends.articles": "{n} bài",
 };

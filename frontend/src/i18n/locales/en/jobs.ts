@@ -20,7 +20,6 @@ export const jobs = {
   "job.sortSource": "By group",
   "job.none": "No jobs match these filters.",
   "job.unknownCompany": "Company not stated",
-  "job.open": "Open job post",
   "job.markApplied": "Mark as applied",
   "job.applied": "Applied",
 };

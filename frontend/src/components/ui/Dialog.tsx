@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-export interface DialogProps {
+interface DialogProps {
   open: boolean;
   onClose: () => void;
   title: ReactNode;

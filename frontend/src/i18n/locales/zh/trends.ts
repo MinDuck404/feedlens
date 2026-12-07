@@ -1,9 +1,7 @@
 // Màn hình Xu hướng: TrendsPage, TrendsChart và bộ lọc ngày/chủ đề.
 export const trends = {
-  "trends.stableHint": "在图表上移动可查看最近的日期。点击表格中的一行可查看该项当天的帖子。键盘：← →、Home/End。",
   "trends.latestDate": "最新日期",
   "trends.periodTotals": "本期总计",
-  "trends.explore": "搜索此系列的帖子",
   "trends.exploreDate": "搜索此日/周的帖子",
   "trends.eyebrow": "FeedLens · 阅读数据",
   "trends.noGainer": "暂无增长",
@@ -31,13 +29,10 @@ export const trends = {
   "trends.totalVolume": "总帖子数",
   "trends.topGainer": "增长最快",
   "trends.newEmerging": "最新出现",
-  "trends.focalSeries": "焦点序列",
   "trends.noData": "暂无趋势数据",
   "trends.noDataHint": "开始一次新采集以生成趋势分析图表。",
   "trends.noTopics": "尚未定义个人主题",
   "trends.noTopicsHint": "前往 设置 → 主题 添加您关注的特定主题。",
   "trends.footnote": "时间基于实际发帖时间；未提取发帖日期的帖子使用采集时间。",
-  "trends.filterApplied": "已筛选：{name}",
-  "trends.clearFilter": "显示全部",
   "trends.articles": "{n} 篇",
 };

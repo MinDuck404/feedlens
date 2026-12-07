@@ -13,9 +13,7 @@ export const keys = {
   "set.keys": "API key AI",
   "set.keysHint": "Key được mã hóa trước khi lưu và chỉ dùng cho tài khoản của bạn. FeedLens kiểm tra key bằng cách lấy danh sách model.",
   "set.envKey": "Đang dùng key trong file .env của máy này",
-  "set.savedKey": "Đã lưu key {hint}",
   "set.noKey": "Chưa có key",
-  "set.changeKey": "Đổi key",
   "set.addKey": "Thêm key",
   "set.keyName": "Key ••••{hint}",
   "set.keyPrimary": "Ưu tiên",
@@ -45,7 +43,6 @@ export const keys = {
   "set.defaultModel": "Model mặc định: {model}",
   "set.checkKey": "Kiểm tra",
   "set.keyValid": "Đã kiểm tra key",
-  "set.keyError": "Kiểm tra chưa thành công",
   "set.keyUnknown": "Chưa tải được trạng thái",
   "set.envHint": "Key môi trường được quản lý bên ngoài app. Bạn có thể thêm key riêng để thay thế cho tài khoản này.",
 };

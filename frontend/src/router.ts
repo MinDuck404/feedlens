@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
  *    #/runs/12          một lượt (tab Tóm tắt)
  *    #/runs/12/jobs     một lượt, tab Việc làm (digest | jobs | posts) */
 export type RunTab = "digest" | "jobs" | "posts";
-export type Route =
+type Route =
   | { page: "home" }
   | { page: "history" }
   | { page: "trends" }

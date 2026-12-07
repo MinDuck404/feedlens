@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export interface SkeletonProps {
+interface SkeletonProps {
   className?: string;
   width?: string | number;
   height?: string | number;
@@ -54,7 +54,7 @@ export function Skeleton({
 /**
  * Skeleton cho dòng văn bản nhiều hàng
  */
-export function SkeletonText({
+function SkeletonText({
   lines = 3,
   className = "",
 }: {

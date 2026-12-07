@@ -3,7 +3,7 @@ import type { JobProfile, Mode, ModeOptions, Platform, Preferences, RunRequest, 
 
 type OptionValue = string | number | boolean | string[] | null;
 export interface ModeDraft { sourceText: string; sourceEntry?: string; count: number; options: Record<string, OptionValue> }
-export interface ModeField {
+interface ModeField {
   name: string;
   type: "text" | "sources" | "saved" | "select" | "multi" | "toggle" | "number";
   label: Key;

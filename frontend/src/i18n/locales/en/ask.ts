@@ -7,7 +7,6 @@ export const ask = {
   "ask.query": "Search keywords",
   "ask.question": "Your question",
   "ask.search": "Search posts",
-  "ask.submit": "Ask about my posts",
   "ask.noKey": "Add an API key in Settings to ask AI. Quick search is available.",
   "ask.filters": "Applied filters",
   "ask.editFilters": "Edit filters",

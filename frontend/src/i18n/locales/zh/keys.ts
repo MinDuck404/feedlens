@@ -13,9 +13,7 @@ export const keys = {
   "set.keys": "AI API key",
   "set.keysHint": "key 在保存前会被加密，只用于你的账号。FeedLens 通过获取模型列表来检查 key。",
   "set.envKey": "正在使用本机 .env 文件中的 key",
-  "set.savedKey": "已保存 key {hint}",
   "set.noKey": "没有 key",
-  "set.changeKey": "更换 key",
   "set.addKey": "添加 key",
   "set.keyName": "Key ••••{hint}",
   "set.keyPrimary": "首选",
@@ -45,7 +43,6 @@ export const keys = {
   "set.defaultModel": "默认模型：{model}",
   "set.checkKey": "检查",
   "set.keyValid": "密钥已检查",
-  "set.keyError": "检查未成功",
   "set.keyUnknown": "无法获取状态",
   "set.envHint": "环境密钥由应用外部管理。可添加个人密钥，为此账户覆盖环境密钥。",
 };

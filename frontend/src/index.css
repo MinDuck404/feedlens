@@ -71,7 +71,6 @@
   --radius-tag: 4px;              /* Tag phân loại nhỏ */
 
   /* Motion & Duration Tokens (Chuẩn motion-foundations) */
-  --duration-instant: 80ms;
   --duration-fast: 140ms;
   --duration-normal: 220ms;
   --duration-spring: 350ms;
@@ -359,11 +358,6 @@ body::before {
     border-top: 3px double var(--line);
   }
 
-  .rule-vertical {
-    border: 0;
-    border-left: 1px solid var(--line);
-  }
-
   /* Tờ giấy (Paper Card): Nền sáng sắc nét, viền hairline, đổ bóng vi mô */
   .paper-card {
     background: var(--sheet);
@@ -388,18 +382,6 @@ body::before {
     transform: scale(0.995);
   }
 
-  /* Kính mờ siêu thực (Frosted Glass cho Header & Bar) */
-  .paper-glass {
-    background: color-mix(in srgb, var(--paper) 85%, transparent);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-  }
-
-  /* Pattern chấm giấy can (Dot Matrix) */
-  .paper-dots {
-    background-image: radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 16px 16px;
-  }
 }
 
 /* ------------------------------------------------------------------ Animation & Motion System */

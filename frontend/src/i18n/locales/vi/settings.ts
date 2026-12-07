@@ -37,8 +37,4 @@ export const settings = {
   "ck.placeholder": "[{\"name\":\"c_user\",\"value\":\"…\",\"domain\":\".facebook.com\"}, …]\nhoặc: c_user=…; xs=…",
   "ck.save": "Lưu cookie",
   "set.tab.keys": "API key",
-  "set.tab.agent": "Agent / máy",
-  "set.tab.cookies": "Cookie server",
-  "set.localAgent": "Bạn đang dùng bản local. FeedLens lướt bằng profile trình duyệt trên máy này; quản lý phiên ở thanh tài khoản.",
-  "set.cookiesUnavailable": "Bản này không bật lướt bằng cookie trên server. Bạn vẫn có thể lướt từ máy của mình.",
 };

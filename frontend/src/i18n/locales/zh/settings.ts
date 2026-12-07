@@ -37,8 +37,4 @@ export const settings = {
   "ck.placeholder": "[{\"name\":\"c_user\",\"value\":\"…\",\"domain\":\".facebook.com\"}, …]\n或：c_user=…; xs=…",
   "ck.save": "保存 cookie",
   "set.tab.keys": "API 密钥",
-  "set.tab.agent": "Agent / 设备",
-  "set.tab.cookies": "服务器 Cookie",
-  "set.localAgent": "当前为本地模式。FeedLens 使用本机浏览器档案浏览，请在侧栏账户中管理登录会话。",
-  "set.cookiesUnavailable": "此版本未启用服务器 Cookie 浏览。你仍可通过自己的设备浏览。",
 };

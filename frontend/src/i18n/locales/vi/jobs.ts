@@ -20,7 +20,6 @@ export const jobs = {
   "job.sortSource": "Theo nhóm",
   "job.none": "Không có việc nào khớp bộ lọc.",
   "job.unknownCompany": "Chưa rõ công ty",
-  "job.open": "Mở bài tuyển dụng",
   "job.markApplied": "Đánh dấu đã ứng tuyển",
   "job.applied": "Đã ứng tuyển",
 };

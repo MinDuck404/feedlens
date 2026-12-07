@@ -20,7 +20,6 @@ export const jobs = {
   "job.sortSource": "按群组",
   "job.none": "没有符合筛选条件的工作。",
   "job.unknownCompany": "公司未注明",
-  "job.open": "打开招聘帖",
   "job.markApplied": "标记为已投递",
   "job.applied": "已投递",
 };

@@ -141,7 +141,5 @@ export const run = {
   "run.continueAnalysis": "Phân tích tiếp",
   "run.analysisFailed": "AI đọc chưa xong — bài đã được giữ lại",
   "run.savedPosts": "Bài đã lướt",
-  "run.rawPost": "Chưa phân tích",
-  "run.retryAnalysis": "Phân tích lại",
   "run.retryAnalysisHint": "Dùng lại bài đã lưu, không lướt lại. Giữ các lô đã xong và chỉ đọc phần còn thiếu; bạn có thể đổi AI hoặc model.",
 };

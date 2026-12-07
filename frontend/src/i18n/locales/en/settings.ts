@@ -37,8 +37,4 @@ export const settings = {
   "ck.placeholder": "[{\"name\":\"c_user\",\"value\":\"…\",\"domain\":\".facebook.com\"}, …]\nor: c_user=…; xs=…",
   "ck.save": "Save cookies",
   "set.tab.keys": "API keys",
-  "set.tab.agent": "Agent / device",
-  "set.tab.cookies": "Server cookies",
-  "set.localAgent": "You are using local mode. FeedLens browses with the browser profile on this device; manage sessions in the accounts sidebar.",
-  "set.cookiesUnavailable": "Server cookie browsing is disabled here. You can still browse from your own device.",
 };

@@ -12,8 +12,6 @@ export const home = {
   "home.cloud1": "在设置中添加 AI API key 并连接代理。",
   "home.cloud2": "在电脑上启动代理（或保存 cookie 由服务器浏览）。",
   "home.cloud3": "点击“新建浏览”，选择动态或群组。",
-  "home.orOpen": "或在左侧打开一条记录",
-  "home.orOpenMobile": "或打开菜单查看以往记录",
   "home.edition": "早间综合公报",
   "home.index": "开始使用",
 };

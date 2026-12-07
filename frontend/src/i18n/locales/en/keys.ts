@@ -13,9 +13,7 @@ export const keys = {
   "set.keys": "AI API keys",
   "set.keysHint": "Keys are encrypted before they're saved and only used for your account. FeedLens checks a key by listing its models.",
   "set.envKey": "Using the key from this computer's .env file",
-  "set.savedKey": "Key saved {hint}",
   "set.noKey": "No key",
-  "set.changeKey": "Change key",
   "set.addKey": "Add key",
   "set.keyName": "Key ••••{hint}",
   "set.keyPrimary": "Primary",
@@ -45,7 +43,6 @@ export const keys = {
   "set.defaultModel": "Default model: {model}",
   "set.checkKey": "Check",
   "set.keyValid": "Key checked",
-  "set.keyError": "Check unsuccessful",
   "set.keyUnknown": "Status unavailable",
   "set.envHint": "Environment keys are managed outside the app. Add a personal key to override it for this account.",
 };

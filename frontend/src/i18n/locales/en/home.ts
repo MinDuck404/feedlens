@@ -12,8 +12,6 @@ export const home = {
   "home.cloud1": "Add an AI API key and connect the agent in Settings.",
   "home.cloud2": "Start the agent on your computer (or save cookies to browse from the server).",
   "home.cloud3": "Click New run and choose your feed or groups.",
-  "home.orOpen": "or open a run on the left",
-  "home.orOpenMobile": "or open the menu to view previous runs",
   "home.edition": "News Digest & Chronicle",
   "home.index": "Getting started",
 };

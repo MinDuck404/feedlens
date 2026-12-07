@@ -1,9 +1,7 @@
 // Màn hình Xu hướng: TrendsPage, TrendsChart và bộ lọc ngày/chủ đề.
 export const trends = {
-  "trends.stableHint": "Move over the chart to see the nearest date. Click a row in the table to open that item's posts for the day. Keyboard: ← →, Home/End.",
   "trends.latestDate": "Latest date",
   "trends.periodTotals": "Period totals",
-  "trends.explore": "Find posts in this series",
   "trends.exploreDate": "Find posts in this day/week",
   "trends.eyebrow": "FeedLens · Reading data",
   "trends.noGainer": "No increase",
@@ -31,13 +29,10 @@ export const trends = {
   "trends.totalVolume": "Total volume",
   "trends.topGainer": "Top gainer",
   "trends.newEmerging": "New emerging",
-  "trends.focalSeries": "Focal series",
   "trends.noData": "No data yet",
   "trends.noDataHint": "Run a scrape to begin tracking category and topic trends.",
   "trends.noTopics": "No custom topics defined",
   "trends.noTopicsHint": "Go to Settings → Topics to set up your personal tracking topics.",
   "trends.footnote": "Timestamps use actual post dates; unextracted dates fallback to scrape run time.",
-  "trends.filterApplied": "Filtering: {name}",
-  "trends.clearFilter": "Show all",
   "trends.articles": "{n} posts",
 };

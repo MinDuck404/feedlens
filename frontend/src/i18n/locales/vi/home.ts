@@ -12,8 +12,6 @@ export const home = {
   "home.cloud1": "Thêm API key AI và kết nối agent trong Cài đặt.",
   "home.cloud2": "Bật agent trên máy (hoặc lưu cookie để lướt bằng server).",
   "home.cloud3": "Bấm Lướt mới, chọn bảng tin hoặc nhóm.",
-  "home.orOpen": "hoặc mở một lượt ở cột trái",
-  "home.orOpenMobile": "hoặc mở menu để xem các lượt trước",
   "home.edition": "Bản Tin Tổng Hợp",
   "home.index": "Bắt đầu",
 };

@@ -7,7 +7,6 @@ export const ask = {
   "ask.query": "Từ khóa tìm kiếm",
   "ask.question": "Câu hỏi của bạn",
   "ask.search": "Tìm bài",
-  "ask.submit": "Hỏi trên dữ liệu của tôi",
   "ask.noKey": "Thêm API key trong Cài đặt để hỏi AI. Tìm nhanh vẫn dùng được.",
   "ask.filters": "Bộ lọc đang áp dụng",
   "ask.editFilters": "Sửa bộ lọc",

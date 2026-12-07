@@ -141,7 +141,5 @@ export const run = {
   "run.continueAnalysis": "Continue analysis",
   "run.analysisFailed": "Analysis incomplete — your posts are saved",
   "run.savedPosts": "Saved posts",
-  "run.rawPost": "Not analyzed yet",
-  "run.retryAnalysis": "Retry analysis",
   "run.retryAnalysisHint": "Use saved posts without browsing again. Completed batches are kept; only missing posts are analyzed. You can change the AI or model.",
 };

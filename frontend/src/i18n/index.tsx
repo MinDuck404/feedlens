@@ -7,7 +7,7 @@ export type { Key } from "./locales/vi";
 
 /** Đa ngôn ngữ: tự nhận theo trình duyệt (vi / en / zh), người dùng đổi được, lựa chọn lưu trên trình duyệt.
  *  Từ điển tiếng Việt là chuẩn; en và zh bắt buộc có đủ mọi khóa (TypeScript báo lỗi nếu thiếu). */
-export type Lang = "vi" | "en" | "zh";
+type Lang = "vi" | "en" | "zh";
 export const LANGS: { code: Lang; label: string }[] = [
   { code: "vi", label: "Tiếng Việt" },
   { code: "en", label: "English" },
@@ -18,7 +18,7 @@ const STORE = "feedlens.lang";
 
 const DICTS: Record<Lang, Record<Key, string>> = { vi, en, zh };
 
-export function detectLang(): Lang {
+function detectLang(): Lang {
   try {
     const saved = localStorage.getItem(STORE);
     if (saved === "vi" || saved === "en" || saved === "zh") return saved;

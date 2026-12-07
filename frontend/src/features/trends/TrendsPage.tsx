@@ -9,24 +9,19 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { Skeleton } from "../../components/ui/Skeleton";
 
-export const TRENDS_FILTERS_KEY = "feedlens.trendsFilters";
+const TRENDS_FILTERS_KEY = "feedlens.trendsFilters";
 
-export type TrendGroup = "category" | "topic";
-export type TrendBucket = "day" | "week";
-export type TrendDays = 7 | 30 | 90;
-export type TrendViewMode = "overview" | "grid";
+type TrendGroup = "category" | "topic";
+type TrendBucket = "day" | "week";
+type TrendDays = 7 | 30 | 90;
+type TrendViewMode = "overview" | "grid";
 
-export interface TrendsFiltersState {
+interface TrendsFiltersState {
   group: TrendGroup;
   bucket: TrendBucket;
   days: TrendDays;
   viewMode: TrendViewMode;
 }
-
-export const VALID_GROUPS: readonly TrendGroup[] = ["category", "topic"] as const;
-export const VALID_BUCKETS: readonly TrendBucket[] = ["day", "week"] as const;
-export const VALID_DAYS: readonly TrendDays[] = [7, 30, 90] as const;
-export const VALID_VIEW_MODES: readonly TrendViewMode[] = ["overview", "grid"] as const;
 
 export function parseTrendsFilters(
   rawQuery?: string | URLSearchParams | null,

@@ -7,7 +7,6 @@ export const ask = {
   "ask.query": "搜索关键词",
   "ask.question": "你的问题",
   "ask.search": "搜索帖子",
-  "ask.submit": "根据我的帖子回答",
   "ask.noKey": "在设置中添加 API 密钥后即可使用 AI。快速搜索仍可使用。",
   "ask.filters": "当前筛选",
   "ask.editFilters": "编辑筛选",
