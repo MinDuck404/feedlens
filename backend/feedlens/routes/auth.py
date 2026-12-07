@@ -12,7 +12,6 @@ import feedlens.browser.profiles as browser_profiles
 import feedlens.core.auth as auth_core
 import feedlens.core.config as config
 import feedlens.core.crypto as crypto
-import feedlens.db as database_module
 import fastapi as fastapi
 import feedlens.core.models as models
 import feedlens.routes.agent as agent_routes

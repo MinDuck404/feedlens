@@ -47,14 +47,11 @@ from feedlens.analysis.heuristic import HeuristicAnalyzer
 from feedlens.analysis.heuristic import _first_sentence
 
 
-PARALLEL_BATCHES = 4
 MAX_POST_CHARS = 3000
 ProgressFn = Callable[[int, str], None]
 logger = logging.getLogger(__name__)
-RETRIES = 3
 RETRY_BASE_SECONDS = 3.0
 MAX_RETRY_WAIT = 60.0
-_TRANSIENT_CODES = {408, 429, 500, 502, 503, 504, 529}
 
 
 def _retry_after(message: str) -> float | None:
@@ -62,22 +59,6 @@ def _retry_after(message: str) -> float | None:
     None khi không có, hoặc khi thời gian tính bằng giờ/phút (hạn mức dài: chờ cũng vô ích)."""
     m = re.search(r"retry in ([\d.]+)\s*s\b", message, re.I) or re.search(r"retryDelay\W+([\d.]+)s", message, re.I)
     return min(float(m.group(1)), MAX_RETRY_WAIT) if m else None
-
-
-def _is_daily_quota(message: str) -> bool:
-    """Hết hạn mức theo ngày (Gemini free tier): thử lại trong vài giây không bao giờ thành công."""
-    return bool(re.search(r"per\s?day", message, re.I))
-
-
-def _is_transient(e: Exception) -> bool:
-    """Lỗi tạm thời của nhà cung cấp (quá tải, rate limit, 5xx) thì nên thử lại."""
-    for attr in ("status_code", "code", "status"):
-        v = getattr(e, attr, None)
-        if isinstance(v, int) and v in _TRANSIENT_CODES:
-            return True
-    msg = str(e).upper()
-    return any(s in msg for s in ("UNAVAILABLE", "OVERLOADED", "RESOURCE_EXHAUSTED", "RATE LIMIT", "TIMEOUT",
-                                  "TIMED OUT", "HIGH DEMAND"))
 
 
 class LLMAnalyzer:

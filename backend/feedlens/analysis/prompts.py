@@ -35,22 +35,10 @@ def classification_batch_size(job_mode: bool, keywords: list[str], profile: str,
                max(1, (MAX_OUTPUT - CLASSIFY_OUTPUT_SAFETY_TOKENS) // per_item))
 
 
-def estimate_classification_requests(posts: list[RawPost], job_mode: bool, keywords: list[str], profile: str,
-                                     topic_count: int = 0) -> int:
-    unique = {post.fingerprint: post for post in posts}
-    groups = (sum(post.job_seed is not None for post in unique.values()),
-              sum(post.job_seed is None for post in unique.values()))
-    return sum(math.ceil(count / classification_batch_size(job_mode, keywords, profile, topic_count, known_jobs))
-               for known_jobs, count in ((True, groups[0]), (False, groups[1])) if count)
-
-
 def estimate_classification_requests_for_count(post_count: int, job_mode: bool, keywords: list[str], profile: str,
                                                topic_count: int = 0, has_cv: bool = False) -> int:
     size = classification_batch_size(job_mode, keywords, profile, topic_count, has_cv=has_cv)
     return math.ceil(post_count / size) if post_count else 0
-
-
-SYSTEM = system_prompt("vi")
 
 
 _JOB_SCHEMA = {
