@@ -150,7 +150,6 @@ def test_pipeline_keeps_identical_short_posts_and_hash_collisions(tmp_path, monk
 
 
 def test_api_exposes_sources_and_counts_only_representatives(cloud, monkeypatch):
-    from feedlens import api
     from feedlens.runs import pipeline
     from feedlens.analysis.heuristic import HeuristicAnalyzer
     from feedlens.core.models import RunRequest

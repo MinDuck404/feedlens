@@ -2,7 +2,6 @@
 import feedlens.routes.dependencies as dependencies
 from types import SimpleNamespace
 
-from feedlens import api
 from feedlens.routes import topics as topics_api
 from feedlens.analysis.heuristic import HeuristicAnalyzer
 from feedlens.analysis.llm import LLMAnalyzer

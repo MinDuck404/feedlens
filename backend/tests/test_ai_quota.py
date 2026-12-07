@@ -161,7 +161,6 @@ def test_new_key_routes_are_private_ordered_and_never_leak_secrets(cloud, monkey
     assert [row["priority"] for row in client.get("/api/ai/keys", headers=a).json()] == [0,1]
     assert client.put("/api/ai/keys/order", headers=a, json={"provider":"gemini","ids":ids[::-1]}).status_code == 200
     assert client.get("/api/ai/keys", headers=a).json()[0]["id"] == ids[1]
-    from feedlens import api
     db = dependencies.db()
     assert db.reserve_ai_usage(ids[1], "gemini-3.8-flash", pacific_day(), 100, 20)
     usage = client.get("/api/ai/keys", headers=a).json()[0]["usage_today"]

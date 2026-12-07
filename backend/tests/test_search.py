@@ -1,12 +1,9 @@
 
 import feedlens.routes.dependencies as dependencies
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
-from feedlens import api
 from feedlens.routes import search as search_api
 from feedlens.analysis.llm import LLMAnalyzer
 from feedlens.core.models import AnalyzedPost
@@ -164,11 +161,7 @@ def test_ask_with_fixtures_and_fake_llm(cloud, monkeypatch):
         fixtures = json.load(f)
     f0 = fixtures[0]  # ask-vi-01: React remote lương trên 30 triệu
 
-    step_counter = 0
-
     def mock_llm_handler(prompt, schema):
-        nonlocal step_counter
-        step_counter += 1
         if "query_terms" in schema.get("properties", {}):
             # Bước 1: Trả về expected_filter từ fixture
             return f0["expected_filter"]
@@ -201,11 +194,7 @@ def test_ask_no_posts_found_does_not_call_step3(cloud, monkeypatch):
     client = cloud()
     h = _signup(client, "ask-empty@example.test")
 
-    step_counter = 0
-
     def mock_llm_handler(prompt, schema):
-        nonlocal step_counter
-        step_counter += 1
         return {
             "query_terms": ["NonExistentKeywordXYZ"],
             "date_from": None, "date_to": None,

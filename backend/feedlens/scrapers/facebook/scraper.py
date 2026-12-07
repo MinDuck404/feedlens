@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from urllib.parse import quote_plus
-from playwright.sync_api import Page
 from feedlens.scrapers.base import Scraper
 from feedlens.scrapers.facebook.dom import FB_JS, FB_EXPAND_JS
 

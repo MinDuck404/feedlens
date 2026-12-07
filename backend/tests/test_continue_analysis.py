@@ -3,7 +3,6 @@ import feedlens.routes.dependencies as dependencies
 import feedlens.routes.runs as run_routes
 import pytest
 
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.analysis.heuristic import HeuristicAnalyzer
 from feedlens.core.models import RawPost

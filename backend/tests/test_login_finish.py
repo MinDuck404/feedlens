@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from feedlens import api
 from feedlens.browser import profiles as browser
 from tests.test_browser_detection import cloud, local_state
 from tests.test_browser_login import setup
@@ -228,7 +227,6 @@ def test_cli_markdown_exports_only_analyzed_posts(monkeypatch, tmp_path, capsys)
     from feedlens import cli
     from feedlens.core import config
     from feedlens.runs import pipeline
-    from feedlens.db.repository import Database
     from feedlens.core.models import AnalyzedPost
     from feedlens.core.models import PostGroup
     from feedlens.core.models import PostSource

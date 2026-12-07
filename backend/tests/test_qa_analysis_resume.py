@@ -6,7 +6,6 @@ import re
 from types import SimpleNamespace
 
 import pytest
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.analysis.prompts import CLASSIFY_SCHEMA
 from feedlens.analysis.heuristic import HeuristicAnalyzer

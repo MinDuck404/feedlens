@@ -10,7 +10,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.ai.limits import Limits
 from feedlens.ai.scheduler import Candidate, QuotaScheduler

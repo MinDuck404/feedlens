@@ -60,9 +60,7 @@ def test_rejected_candidates_report_the_actual_local_reason(limits, tokens, reas
 
 
 def test_new_key_added_after_scheduler_creation_is_used_on_continue(cloud, monkeypatch):
-    from feedlens import api
     from feedlens.runs import pipeline
-    from feedlens.analysis import analyzer as module
     from feedlens.routes import ai_keys as ai_keys_api
     from feedlens.core.crypto import encrypt
     from feedlens.core.models import RawPost

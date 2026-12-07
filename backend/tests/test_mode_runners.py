@@ -16,7 +16,6 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.runs import server_runner
 from feedlens.core.models import JobSeed
@@ -179,7 +178,7 @@ def test_agent_advertises_protocol_two(monkeypatch):
     (["linkedin", "--mode", "jobs", "--options", '{"keywords":"Python"}'], "jobs"),
 ])
 def test_cli_retains_type_and_accepts_mode_options(monkeypatch, arguments, expected):
-    from feedlens import cli, db
+    from feedlens import cli
     original = cli._request_from_args
     captured = []
     def capture(args):
@@ -193,7 +192,7 @@ def test_cli_retains_type_and_accepts_mode_options(monkeypatch, arguments, expec
 
 
 def test_cli_demo_still_runs_with_valid_source_plan(monkeypatch, tmp_path):
-    from feedlens import cli, db
+    from feedlens import cli
     database = _ref_db_repository.Database(f"sqlite:///{tmp_path / 'demo.db'}")
     monkeypatch.setattr(_ref_db_repository, "Database", lambda *a: database)
     monkeypatch.setattr(pipeline, "scrape", pipeline.scrape)  # Restore the demo's temporary override.

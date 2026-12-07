@@ -9,7 +9,6 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.analysis.prompts import CLASSIFY_SCHEMA
 from feedlens.analysis.heuristic import HeuristicAnalyzer
@@ -21,7 +20,6 @@ from feedlens.jobs.profile import JobProfile
 from feedlens.jobs.profile import ProfileError
 from feedlens.jobs.profile import analyze_cv
 from feedlens.jobs.profile import extract_cv_pdf
-from feedlens.jobs.profile import load_profile
 from feedlens.jobs.profile import redact_contacts
 from feedlens.jobs.profile import relevant_roles
 from feedlens.jobs.profile import store_profile

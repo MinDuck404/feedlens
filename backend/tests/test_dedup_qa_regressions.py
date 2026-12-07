@@ -7,7 +7,6 @@ import io
 import pytest
 from sqlalchemy import select
 
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.analysis.heuristic import HeuristicAnalyzer
 from feedlens.db.repository import Database
@@ -17,7 +16,6 @@ from feedlens.runs.export import to_markdown
 from feedlens.core.models import AnalyzedPost
 from feedlens.core.models import PostGroup
 from feedlens.core.models import PostSource
-from feedlens.core.models import RawPost
 from feedlens.core.models import RunRequest
 from feedlens.analysis.duplicates import group_posts
 from feedlens.analysis.duplicates import preserve_post_identities

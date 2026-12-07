@@ -1,7 +1,6 @@
 
 import feedlens.ai.registry as ai_registry
 import feedlens.routes.dependencies as dependencies
-from feedlens import api
 from feedlens.runs import pipeline
 from feedlens.ai import registry
 from feedlens.analysis.heuristic import HeuristicAnalyzer

@@ -195,10 +195,6 @@ def _dir_size(path: Path) -> int:
     return total
 
 
-def profile_size(platform: str) -> int:
-    return _dir_size(profile_dir(platform))
-
-
 def _is_inside(base: Path, candidate: Path) -> bool:
     try:
         candidate.relative_to(base)

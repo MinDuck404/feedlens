@@ -9,7 +9,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from feedlens import api
 from feedlens.browser import profiles as browser
 from tests.test_cloud import cloud, _signup, _agent
 

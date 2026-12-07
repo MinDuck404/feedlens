@@ -6,7 +6,6 @@ from feedlens.scrapers.reddit.selectors import SELECTORS
 
 
 from urllib.parse import quote_plus
-from playwright.sync_api import Page
 from feedlens.scrapers.base import Scraper
 
 

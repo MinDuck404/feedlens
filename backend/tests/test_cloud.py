@@ -19,7 +19,6 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from feedlens import ai
 from feedlens import api
 from feedlens.core import auth
 from feedlens.core import config
